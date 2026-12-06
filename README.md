@@ -13,6 +13,24 @@
 - **Dedicated Small-Stack Sorters**: Specialized handling for 2 and 3 elements (`sort_three`) plus fast early exit if already sorted (`check_sorted`).
 - **Strict Input Validation**: Rejects non-integers, integer overflows (`INT_MIN`/`INT_MAX`), empty arguments, and duplicate values by printing `Error` to `stderr`, while supporting both multi-argument and quoted space-separated inputs (`"3 2 1"`).
 
+## Algorithm Flowchart & Visual Example
+
+![Push_swap Visual Example](./docs/push_swap_demo.png)
+
+```mermaid
+flowchart TD
+    Input["Parse & Validate Integer Args"] --> Sorted{"Already Sorted?"}
+    Sorted -->|Yes| Exit["Exit (0 moves)"]
+    Sorted -->|No| PushB["Push elements to Stack B until 3 remain in A<br/>(using cheapest rotation cost)"]
+    PushB --> Sort3["sort_three(Stack A)"]
+    Sort3 --> BEmpty{"Stack B empty?"}
+    BEmpty -->|No| CalcCost["Evaluate min_rot_ba:<br/>rarb, rrarrb, rrarb, rarrb"]
+    CalcCost --> ExecRot["Execute Combined Rotations + pa"]
+    ExecRot --> BEmpty
+    BEmpty -->|Yes| Align["Rotate Stack A until min() is on top"]
+    Align --> Done["Stack A Sorted"]
+```
+
 ## Instructions
 
 ### Prerequisites
@@ -65,6 +83,7 @@ ARG="4 67 3 87 23"
 - `src/` — Stack initialization, argument validation, indexing, and primitive stack operations (`push.c`, `swap.c`, `rotate.c`, `reverse.c`).
 - `sort/` — Sorting algorithm (`stack_sort.c`, `case_stack_a.c`, `case_stack_b.c`, `rot_strat.c`, `rot_strat_utils.c`, `stack_utils.c`).
 - `utils/` — String splitting (`ft_split.c`), printing (`ft_print.c`), and memory cleanup (`ft_free.c`).
+- `docs/` — Visual demonstration diagram.
 - `Makefile` — Builds the `push_swap` executable.
 
 ## Resources
@@ -75,4 +94,4 @@ ARG="4 67 3 87 23"
 
 ### AI Usage
 
-AI tools were used occasionally to discuss rotation-cost edge cases and Big-O optimization ideas, as well as to format and draft this `README.md`. All sorting logic and C code were authored and tested by `sde-carv`.
+AI tools were used occasionally to discuss rotation-cost edge cases and Big-O optimization ideas, as well as to format and draft this `README.md` and visual diagram. All sorting logic and C code were authored and tested by `sde-carv`.
